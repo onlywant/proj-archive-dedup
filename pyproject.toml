@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gov-research-archive-dedup"
+version = "0.1.0"
+description = "离线私有化政府科研项目查重与归档平台 MVP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0,<1.0.0",
+  "uvicorn[standard]>=0.30.0,<1.0.0",
+  "sqlalchemy>=2.0.30,<3.0.0",
+  "psycopg[binary]>=3.1.19,<4.0.0",
+  "pydantic-settings>=2.3.0,<3.0.0",
+  "python-multipart>=0.0.9,<1.0.0",
+  "python-docx>=1.1.2,<2.0.0",
+  "pypdf>=4.2.0,<5.0.0",
+  "scikit-learn>=1.5.0,<2.0.0",
+  "rank-bm25>=0.2.2,<1.0.0"
+]
+
+[tool.setuptools]
+package-dir = {"" = "backend"}
+
+[tool.setuptools.packages.find]
+where = ["backend"]

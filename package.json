@@ -1,0 +1,62 @@
+{
+  "name": "gov-research-archive-dedup-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "node desktop/dev.cjs",
+    "dev:electron": "electron .",
+    "build:frontend": "cd frontend && cnpm run build",
+    "build:backend:bin": "PYINSTALLER_CONFIG_DIR=backend/.pyinstaller-cache python3 -m PyInstaller --noconfirm --onefile --name dedup-backend --distpath backend/dist --workpath backend/build --specpath backend backend/app/desktop_server.py",
+    "verify:backend:win": "node desktop/verify-backend-artifact.cjs win",
+    "verify:backend:mac": "node desktop/verify-backend-artifact.cjs mac",
+    "dist:win": "cnpm run build:frontend && cnpm run verify:backend:win && electron-builder --win nsis",
+    "dist:mac": "cnpm run build:frontend && cnpm run build:backend:bin && cnpm run verify:backend:mac && electron-builder --mac dmg",
+    "dist": "cnpm run build:frontend && cnpm run build:backend:bin && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.local.gov-research-archive-dedup",
+    "productName": "proj-archive-dedup",
+    "icon": "desktop/icons/app-icon",
+    "files": [
+      "desktop/**",
+      "frontend/dist/**",
+      "config/**"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist",
+        "to": "backend",
+        "filter": [
+          "dedup-backend*"
+        ]
+      },
+      {
+        "from": "config",
+        "to": "config",
+        "filter": [
+          "archive_rules.json"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "icon": "desktop/icons/app-icon.icns",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "icon": "desktop/icons/app-icon.ico",
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}

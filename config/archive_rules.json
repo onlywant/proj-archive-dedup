@@ -1,0 +1,242 @@
+[
+  {
+    "project_type": "国家重点研发计划",
+    "required_file_kinds": [],
+    "optional_file_kinds": [],
+    "stage_rules": {
+      "01": {
+        "required_file_kinds": ["申报指南/申报通知/答辩通知", "项目备案文件", "预申报书（含预算）", "正式申报书（含预算）", "联合申报协议"],
+        "optional_file_kinds": ["给国网申报请示文件", "申报汇报PPT", "答辩PPT（PDF）"]
+      },
+      "02": {
+        "required_file_kinds": ["立项批复", "项目任务书", "课题任务书"],
+        "optional_file_kinds": ["国网配套合同/联合实施协议/备忘录", "实施方案及论证意见"]
+      },
+      "03": {
+        "required_file_kinds": ["智芯双月报/国科管年报", "阶段性检查材料", "重要会议材料", "变更审批材料", "成果材料", "经费拨付证明"],
+        "optional_file_kinds": []
+      },
+      "04": {
+        "required_file_kinds": ["课题综合绩效评价材料", "项目综合绩效评价材料", "审计报告", "决算报告", "专家验收意见/综合绩效结论"],
+        "optional_file_kinds": []
+      },
+      "05": {
+        "required_file_kinds": ["后评价/回头看材料"],
+        "optional_file_kinds": []
+      }
+    },
+    "allowed_extensions": [".pdf", ".doc", ".docx"],
+    "max_file_size_mb": 100,
+    "is_enabled": true
+  },
+  {
+    "project_type": "国家重大科技专项",
+    "required_file_kinds": [],
+    "optional_file_kinds": [],
+    "stage_rules": {
+      "01": {
+        "required_file_kinds": ["申报指南/申报通知/答辩通知", "项目备案文件", "预申报书（含预算）", "正式申报书（含预算）", "联合申报协议"],
+        "optional_file_kinds": ["给国网申报请示文件", "申报汇报PPT", "答辩PPT（PDF）"]
+      },
+      "02": {
+        "required_file_kinds": ["立项批复", "项目任务书", "课题任务书"],
+        "optional_file_kinds": ["国网配套合同/联合实施协议/备忘录", "实施方案及论证意见"]
+      },
+      "03": {
+        "required_file_kinds": ["智芯双月报/国科管年报", "阶段性检查材料", "重要会议材料", "变更审批材料", "成果材料", "经费拨付证明"],
+        "optional_file_kinds": []
+      },
+      "04": {
+        "required_file_kinds": ["课题综合绩效评价材料", "项目综合绩效评价材料", "审计报告", "决算报告", "专家验收意见/综合绩效结论"],
+        "optional_file_kinds": []
+      },
+      "05": {
+        "required_file_kinds": ["后评价/回头看材料"],
+        "optional_file_kinds": []
+      }
+    },
+    "allowed_extensions": [".pdf", ".doc", ".docx"],
+    "max_file_size_mb": 100,
+    "is_enabled": true
+  },
+  {
+    "project_type": "工信部专项",
+    "required_file_kinds": [],
+    "optional_file_kinds": [],
+    "stage_rules": {
+      "01": {
+        "required_file_kinds": ["申报指南", "给国网申报请示文件", "项目申报上会材料", "项目标书（含预算）"],
+        "optional_file_kinds": ["联合申报协议", "答辩PPT"]
+      },
+      "02": {
+        "required_file_kinds": ["中标通知书", "项目合同书"],
+        "optional_file_kinds": ["子项目合同书"]
+      },
+      "03": {
+        "required_file_kinds": ["智芯双月报/半年报/年度报告", "阶段性检查材料", "重要会议材料", "变更审批材料", "成果材料", "经费拨付证明"],
+        "optional_file_kinds": []
+      },
+      "04": {
+        "required_file_kinds": ["技术报告", "验收汇报PPT及验收清单材料", "审计报告", "决算报告", "专家验收意见/验收结论"],
+        "optional_file_kinds": []
+      },
+      "05": {
+        "required_file_kinds": ["后评价/回头看材料"],
+        "optional_file_kinds": []
+      }
+    },
+    "allowed_extensions": [".pdf", ".doc", ".docx"],
+    "max_file_size_mb": 100,
+    "is_enabled": true
+  },
+  {
+    "project_type": "国家自然科学基金",
+    "required_file_kinds": [],
+    "optional_file_kinds": [],
+    "stage_rules": {
+      "01": {
+        "required_file_kinds": ["申报通知", "申请书"],
+        "optional_file_kinds": ["联合申报协议"]
+      },
+      "02": {
+        "required_file_kinds": ["批准通知", "任务书"],
+        "optional_file_kinds": ["项目合作协议"]
+      },
+      "03": {
+        "required_file_kinds": ["年度报告", "变更审批材料", "成果材料", "经费拨付证明"],
+        "optional_file_kinds": ["中期检查材料"]
+      },
+      "04": {
+        "required_file_kinds": ["结题/成果报告"],
+        "optional_file_kinds": ["财务审计报告"]
+      },
+      "05": {
+        "required_file_kinds": [],
+        "optional_file_kinds": []
+      }
+    },
+    "allowed_extensions": [".pdf", ".doc", ".docx"],
+    "max_file_size_mb": 100,
+    "is_enabled": true
+  },
+  {
+    "project_type": "北京市自然科学基金",
+    "required_file_kinds": [],
+    "optional_file_kinds": [],
+    "stage_rules": {
+      "01": {
+        "required_file_kinds": ["申报通知", "申请书"],
+        "optional_file_kinds": ["联合申报协议"]
+      },
+      "02": {
+        "required_file_kinds": ["批准通知", "任务书"],
+        "optional_file_kinds": ["项目合作协议"]
+      },
+      "03": {
+        "required_file_kinds": ["年度报告", "变更审批材料", "成果材料", "经费拨付证明"],
+        "optional_file_kinds": []
+      },
+      "04": {
+        "required_file_kinds": ["研究工作总结报告", "研究成果报告", "项目经费决算表"],
+        "optional_file_kinds": []
+      },
+      "05": {
+        "required_file_kinds": [],
+        "optional_file_kinds": []
+      }
+    },
+    "allowed_extensions": [".pdf", ".doc", ".docx"],
+    "max_file_size_mb": 100,
+    "is_enabled": true
+  },
+  {
+    "project_type": "北京市科委项目",
+    "required_file_kinds": [],
+    "optional_file_kinds": [],
+    "stage_rules": {
+      "01": {
+        "required_file_kinds": ["实施方案", "答辩PPT", "专家论证意见"],
+        "optional_file_kinds": []
+      },
+      "02": {
+        "required_file_kinds": ["任务书"],
+        "optional_file_kinds": []
+      },
+      "03": {
+        "required_file_kinds": ["智芯双月报", "课题事项调整备案", "经费变更材料"],
+        "optional_file_kinds": []
+      },
+      "04": {
+        "required_file_kinds": ["验收汇报PPT", "综合绩效评价材料清单材料", "审计报告", "决算报告", "专家验收意见/结论"],
+        "optional_file_kinds": ["验收申请"]
+      },
+      "05": {
+        "required_file_kinds": ["结余资金使用计划文件"],
+        "optional_file_kinds": []
+      }
+    },
+    "allowed_extensions": [".pdf", ".doc", ".docx"],
+    "max_file_size_mb": 100,
+    "is_enabled": true
+  },
+  {
+    "project_type": "北京市经信局项目",
+    "required_file_kinds": [],
+    "optional_file_kinds": [],
+    "stage_rules": {
+      "01": {
+        "required_file_kinds": ["实施方案", "项目备案文件", "答辩PPT"],
+        "optional_file_kinds": []
+      },
+      "02": {
+        "required_file_kinds": ["立项审批意见", "合同书"],
+        "optional_file_kinds": []
+      },
+      "03": {
+        "required_file_kinds": ["智芯双月报/年度绩效相关材料", "重要会议材料", "变更材料", "资金下拨通知"],
+        "optional_file_kinds": []
+      },
+      "04": {
+        "required_file_kinds": ["验收申请", "验收汇报PPT", "成果/技术/自评价材料", "审计报告", "决算报告", "专家验收意见/结论"],
+        "optional_file_kinds": []
+      },
+      "05": {
+        "required_file_kinds": [],
+        "optional_file_kinds": []
+      }
+    },
+    "allowed_extensions": [".pdf", ".doc", ".docx"],
+    "max_file_size_mb": 100,
+    "is_enabled": true
+  },
+  {
+    "project_type": "其他省市级",
+    "required_file_kinds": [],
+    "optional_file_kinds": [],
+    "stage_rules": {
+      "01": {
+        "required_file_kinds": ["申报通知", "申报书"],
+        "optional_file_kinds": []
+      },
+      "02": {
+        "required_file_kinds": ["立项批复/合同", "任务书"],
+        "optional_file_kinds": []
+      },
+      "03": {
+        "required_file_kinds": ["实施期进展报告"],
+        "optional_file_kinds": ["变更审批材料"]
+      },
+      "04": {
+        "required_file_kinds": ["验收申请", "验收材料", "审计报告/决算报告", "验收结论"],
+        "optional_file_kinds": []
+      },
+      "05": {
+        "required_file_kinds": [],
+        "optional_file_kinds": ["后评价/回头看材料"]
+      }
+    },
+    "allowed_extensions": [".pdf", ".doc", ".docx"],
+    "max_file_size_mb": 100,
+    "is_enabled": true
+  }
+]
