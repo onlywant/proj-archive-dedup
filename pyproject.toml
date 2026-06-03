@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [tool.setuptools]
-package-dir = {"" = "backend"}
+package-dir = {"" = "legacy/backend"}
 
 [tool.setuptools.packages.find]
-where = ["backend"]
+where = ["legacy/backend"]

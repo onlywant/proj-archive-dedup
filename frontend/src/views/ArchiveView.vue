@@ -226,7 +226,8 @@ function archiveCurrentStage() {
 async function confirmArchiveCurrentStage() {
   if (!selectedProject.value || currentStageLocked.value) return;
   const uploadEntries = Object.entries(selectedFiles.value).filter(([, file]) => !!file);
-  if (!uploadEntries.length) {
+  const hasExistingFiles = Object.keys(existingStageFiles.value).length > 0;
+  if (!uploadEntries.length && !hasExistingFiles) {
     ElMessage.warning("当前没有新增文件。若需修改，请先移除目标文件后上传新版本。");
     return;
   }
@@ -240,7 +241,6 @@ async function confirmArchiveCurrentStage() {
   payload.append("uploader_name", selectedProject.value.uploader_name);
   payload.append("uploader_contact", selectedProject.value.uploader_contact);
   payload.append("stage_code", currentStageCode.value);
-  requiredKinds.value.forEach((k) => payload.append("required_kinds", k));
   uploadEntries.forEach(([kind, file]) => {
     payload.append("file_kinds", kind);
     payload.append("files", file);

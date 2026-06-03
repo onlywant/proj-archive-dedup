@@ -38,10 +38,33 @@ async function waitBackendReady(retry = 40) {
 }
 
 function resolveBackendBinary() {
-  const baseDir = app.isPackaged ? process.resourcesPath : path.resolve(__dirname, "..");
-  const backendDir = path.join(baseDir, "backend");
+  const baseDir = app.isPackaged ? process.resourcesPath : path.resolve(__dirname, "..", "backend", "dist");
+  const backendDir = app.isPackaged ? path.join(baseDir, "backend") : baseDir;
   const exe = process.platform === "win32" ? "dedup-backend.exe" : "dedup-backend";
-  return path.join(backendDir, exe);
+  if (process.platform === "win32") {
+    return path.join(backendDir, process.arch === "arm64" ? "win-arm64" : "win-x64", exe);
+  }
+  if (process.platform === "darwin") {
+    return path.join(backendDir, "mac", exe);
+  }
+  return path.join(backendDir, "current", exe);
+}
+
+function sqliteTargetDirName() {
+  if (process.platform === "win32") {
+    return process.arch === "arm64" ? "win-arm64" : "win-x64";
+  }
+  if (process.platform === "darwin") {
+    return "mac";
+  }
+  return "current";
+}
+
+function resolveSQLiteResourceDir() {
+  if (app.isPackaged) {
+    return path.join(process.resourcesPath, "sqlite", sqliteTargetDirName());
+  }
+  return path.resolve(__dirname, "vendor", "sqlite", sqliteTargetDirName());
 }
 
 function startBackend() {
@@ -61,23 +84,19 @@ function startBackend() {
     DATABASE_URL: `sqlite+pysqlite:///${dbPath}`,
     ARCHIVE_RULE_SEED_PATH: rulePath
   };
+  const sqliteDir = resolveSQLiteResourceDir();
+  if (fs.existsSync(sqliteDir)) {
+    const delimiter = process.platform === "win32" ? ";" : ":";
+    env.PATH = `${sqliteDir}${delimiter}${env.PATH || ""}`;
+  }
   console.log(`[desktop] DATABASE_URL=${env.DATABASE_URL}`);
   console.log(`[desktop] DATA_DIR=${env.DATA_DIR}`);
 
-  if (app.isPackaged) {
-    const backendBinary = resolveBackendBinary();
-    if (!fs.existsSync(backendBinary)) {
-      throw new Error(`未找到后端可执行文件: ${backendBinary}`);
-    }
-    backendProcess = spawn(backendBinary, [], { env, stdio: "pipe" });
-  } else {
-    const backendWorkdir = path.resolve(__dirname, "..", "backend");
-    backendProcess = spawn(
-      "python3",
-      ["-m", "uvicorn", "app.main:app", "--host", APP_HOST, "--port", APP_PORT],
-      { cwd: backendWorkdir, env, stdio: "pipe" }
-    );
+  const backendBinary = resolveBackendBinary();
+  if (!fs.existsSync(backendBinary)) {
+    throw new Error(`未找到后端可执行文件: ${backendBinary}`);
   }
+  backendProcess = spawn(backendBinary, [], { env, stdio: "pipe" });
 
   backendProcess.stdout?.on("data", (chunk) => {
     const text = String(chunk);

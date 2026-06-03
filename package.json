@@ -7,12 +7,21 @@
     "dev": "node desktop/dev.cjs",
     "dev:electron": "electron .",
     "build:frontend": "cd frontend && cnpm run build",
-    "build:backend:bin": "PYINSTALLER_CONFIG_DIR=backend/.pyinstaller-cache python3 -m PyInstaller --noconfirm --onefile --name dedup-backend --distpath backend/dist --workpath backend/build --specpath backend backend/app/desktop_server.py",
-    "verify:backend:win": "node desktop/verify-backend-artifact.cjs win",
+    "build:backend:bin": "node desktop/build-backend.cjs current",
+    "build:desktop": "cnpm run build:frontend && cnpm run build:backend:bin",
+    "build:backend:win-x64": "node desktop/build-backend.cjs win-x64",
+    "build:backend:win-arm64": "node desktop/build-backend.cjs win-arm64",
+    "build:backend:mac": "node desktop/build-backend.cjs mac",
+    "build:desktop:win-x64": "cnpm run build:frontend && cnpm run build:backend:win-x64 && cnpm run verify:backend:win-x64",
+    "build:desktop:win-arm64": "cnpm run build:frontend && cnpm run build:backend:win-arm64 && cnpm run verify:backend:win-arm64",
+    "build:desktop:mac": "cnpm run build:frontend && cnpm run build:backend:mac && cnpm run verify:backend:mac",
+    "verify:backend:win-x64": "node desktop/verify-backend-artifact.cjs win-x64",
+    "verify:backend:win-arm64": "node desktop/verify-backend-artifact.cjs win-arm64",
     "verify:backend:mac": "node desktop/verify-backend-artifact.cjs mac",
-    "dist:win": "cnpm run build:frontend && cnpm run verify:backend:win && electron-builder --win nsis",
-    "dist:mac": "cnpm run build:frontend && cnpm run build:backend:bin && cnpm run verify:backend:mac && electron-builder --mac dmg",
-    "dist": "cnpm run build:frontend && cnpm run build:backend:bin && electron-builder"
+    "dist:win-x64": "node desktop/build-desktop-release.cjs win-x64",
+    "dist:win-arm64": "node desktop/build-desktop-release.cjs win-arm64",
+    "dist:mac": "node desktop/build-desktop-release.cjs mac",
+    "dist": "cnpm run build:desktop && electron-builder"
   },
   "devDependencies": {
     "electron": "^31.7.7",
@@ -32,7 +41,7 @@
         "from": "backend/dist",
         "to": "backend",
         "filter": [
-          "dedup-backend*"
+          "**/*"
         ]
       },
       {
@@ -40,6 +49,13 @@
         "to": "config",
         "filter": [
           "archive_rules.json"
+        ]
+      },
+      {
+        "from": "desktop/vendor/sqlite",
+        "to": "sqlite",
+        "filter": [
+          "**/*"
         ]
       }
     ],

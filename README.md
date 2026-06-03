@@ -1,6 +1,6 @@
 # 政府科研项目查重与归档平台
 
-离线私有化的项目归档 + 查重桌面应用，当前以 Electron + FastAPI + Vue3 形态交付。
+离线私有化的项目归档 + 查重桌面应用，当前以 Electron + Go + Vue3 形态交付。
 
 ## 当前实现边界
 
@@ -16,7 +16,8 @@
 ## 目录
 
 ```text
-backend/   FastAPI 后端
+backend/   Go 后端（主线）
+legacy/    Python FastAPI 历史实现（降级保留，不作为主线交付）
 frontend/  Vue3 前端
 desktop/   Electron 主进程与预加载桥接
 config/    归档规则配置
@@ -36,7 +37,7 @@ cnpm run dev
 说明：
 
 - `cnpm run dev` 会自动启动前端开发服务 + Electron。
-- Electron 会自动拉起后端服务。
+- Electron 会自动拉起 Go 后端服务。
 
 ## 打包
 

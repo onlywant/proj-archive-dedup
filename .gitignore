@@ -3,6 +3,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.gocache/
+.gomodcache/
 *.pyc
 *.pyo
 *.pyd
@@ -11,9 +13,11 @@ __pycache__/
 node_modules/
 frontend/node_modules/
 frontend/dist/
-backend/*.egg-info/
-backend/build/
-backend/dist/
+backend-go/dist/
+legacy/backend/*.egg-info/
+legacy/backend/build/
+legacy/backend/dist/
+legacy/backend/.pyinstaller-cache/
 build/
 release/
 data/uploads/*
@@ -21,3 +25,5 @@ data/uploads/*
 data/reports/*
 !data/reports/.gitkeep
 data/*.db
+data/*.db-shm
+data/*.db-wal

@@ -1,7 +1,20 @@
-const { spawn } = require("child_process");
+const { spawn, spawnSync } = require("child_process");
 const http = require("http");
+const path = require("path");
 
 const DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL || "http://127.0.0.1:5173";
+const root = path.resolve(__dirname, "..");
+
+function buildBackend() {
+  const target = process.platform === "win32" ? (process.arch === "arm64" ? "win-arm64" : "win-x64") : process.platform === "darwin" ? "mac" : "current";
+  const result = spawnSync(process.execPath, [path.join(__dirname, "build-backend.cjs"), target, "--force"], {
+    cwd: root,
+    stdio: "inherit"
+  });
+  if (result.status !== 0) {
+    throw new Error(`Go 后端重新编译失败。目标: ${target}`);
+  }
+}
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -32,6 +45,8 @@ async function waitServer(url, retry = 120) {
 }
 
 async function main() {
+  buildBackend();
+
   const vite = spawn("cnpm", ["run", "dev"], {
     cwd: "frontend",
     stdio: "inherit",

@@ -1,10 +1,10 @@
 <script setup>
 import { DataAnalysis, Files } from "@element-plus/icons-vue";
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { ElMessage } from "element-plus";
 import { createDuplicateTask, downloadReport, fetchReportText, listDuplicateTasks } from "../api/duplicateTasks";
 
-const loading = ref(false);
+const loading = ref(true);
 const submitting = ref(false);
 const tasks = ref([]);
 const pollTimer = ref(null);
@@ -37,14 +37,23 @@ const visibleTasks = computed(() => {
   return tasks.value;
 });
 
-async function loadTasks() {
-  loading.value = true;
+const hasProcessingTasks = computed(() => tasks.value.some((t) => t.status !== "完成" && t.status !== "失败"));
+
+async function loadTasks(options = {}) {
+  const { silent = false } = options;
+  if (!silent) {
+    loading.value = true;
+  }
   try {
     tasks.value = await listDuplicateTasks();
   } catch (error) {
-    ElMessage.error(error.message);
+    if (!silent) {
+      ElMessage.error(error.message);
+    }
   } finally {
-    loading.value = false;
+    if (!silent) {
+      loading.value = false;
+    }
   }
 }
 
@@ -97,13 +106,48 @@ function formatTime(value) {
   return String(value).replace("T", " ").slice(0, 19);
 }
 
+function errorText(task) {
+  return String(task?.error_message || "请重新提交任务。")
+    .replace(/^查重任务执行失败:\s*/u, "")
+    .trim();
+}
+
+function progressStatus(task) {
+  if (task.status === "失败") return "exception";
+  if (task.status === "完成") return "success";
+  return "";
+}
+
+function startPolling() {
+  if (pollTimer.value) return;
+  pollTimer.value = setInterval(() => {
+    void loadTasks({ silent: true });
+  }, 3000);
+}
+
+function stopPolling() {
+  if (!pollTimer.value) return;
+  clearInterval(pollTimer.value);
+  pollTimer.value = null;
+}
+
 onMounted(async () => {
   await loadTasks();
-  pollTimer.value = setInterval(loadTasks, 3000);
+  if (hasProcessingTasks.value) {
+    startPolling();
+  }
 });
 
 onUnmounted(() => {
-  if (pollTimer.value) clearInterval(pollTimer.value);
+  stopPolling();
+});
+
+watch(hasProcessingTasks, (value) => {
+  if (value) {
+    startPolling();
+    return;
+  }
+  stopPolling();
 });
 </script>
 
@@ -154,14 +198,23 @@ onUnmounted(() => {
           </div>
           <div class="task-center">
             <el-tag :type="statusMeta[task.status]?.type || 'info'" effect="light">{{ statusMeta[task.status]?.text || task.status }}</el-tag>
-            <el-progress :percentage="task.progress" :stroke-width="10" />
+            <el-progress class="task-progress" :percentage="task.progress" :stroke-width="10" :status="progressStatus(task)" />
             <div class="task-time">更新时间 {{ formatTime(task.updated_at) }}</div>
+            <div v-if="task.status === '失败'" class="task-error">{{ errorText(task) }}</div>
           </div>
           <div class="task-right">
-            <el-button v-if="task.status === '完成'" size="small" @click="handlePreview(task.id)">查看报告</el-button>
-            <el-button v-if="task.status === '完成'" size="small" type="primary" plain @click="handleDownload(task.id)">下载PDF</el-button>
-            <span v-else-if="task.status === '失败'" class="task-processing">任务失败：{{ task.error_message || "请重试" }}</span>
-            <span v-else class="task-processing">自动刷新中...</span>
+            <template v-if="task.status === '完成'">
+              <el-button size="small" class="task-action-button" @click="handlePreview(task.id)">查看报告</el-button>
+              <el-button size="small" class="task-action-button" type="primary" plain @click="handleDownload(task.id)">下载PDF</el-button>
+            </template>
+            <template v-else-if="task.status === '失败'">
+              <el-button size="small" class="task-action-button" @click="loadTasks">刷新状态</el-button>
+              <div class="task-action-placeholder" aria-hidden="true"></div>
+            </template>
+            <template v-else>
+              <span class="task-processing">自动刷新中...</span>
+              <div class="task-action-placeholder" aria-hidden="true"></div>
+            </template>
           </div>
         </div>
       </div>
@@ -172,3 +225,93 @@ onUnmounted(() => {
     </el-dialog>
   </div>
 </template>
+
+<style scoped>
+.task-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.2fr) minmax(280px, 1.8fr) 208px;
+  gap: 16px;
+  align-items: center;
+}
+
+.task-left,
+.task-center,
+.task-right {
+  min-width: 0;
+}
+
+.task-file,
+.task-id,
+.task-time,
+.task-processing,
+.task-error {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.task-file {
+  font-weight: 600;
+}
+
+.task-center {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.task-progress {
+  width: 100%;
+}
+
+.task-right {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  width: 208px;
+}
+
+.task-action-button {
+  width: 100%;
+  margin-left: 0;
+}
+
+:deep(.task-action-button > span) {
+  display: inline-flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.task-action-placeholder {
+  width: 100%;
+  height: 24px;
+}
+
+.task-processing {
+  font-size: 12px;
+  color: #7e93aa;
+}
+
+.task-error {
+  color: var(--el-color-danger);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--el-color-danger-light-9);
+  border: 1px solid var(--el-color-danger-light-5);
+}
+
+@media (max-width: 960px) {
+  .task-card {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .task-right {
+    width: 100%;
+  }
+}
+</style>
